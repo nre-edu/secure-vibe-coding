@@ -34,7 +34,11 @@ Separate UI, API, database and deployment evidence. Check sign-in, denial, expir
 
 ## Controls
 
-01. **Authentication** Verify identity at every protected request in a trusted layer. Limit login attempts, expire sessions and remove production test accounts.
+01. **Authentication** Verify identity on every protected request in a trusted layer. Expire sessions and remove test accounts from production.
+    - Enforce two independent server-side limits together, one per account and one per client IP obtained from a trusted source. Reject when either limit is exhausted. Start with **5 failed attempts in 15 minutes** per limit. Tune both for project risk and traffic, especially shared IPs.
+    - Apply the same limits to login, OTP requests, resends and verification, and account recovery requests and token verification. Keep request counters separate from verification counters. Count every send request. Issuing a new code must not reset failed verification attempts.
+    - Use increasing delays or progressively longer temporary lockouts with an upper bound. Never impose permanent lockout for these failures. Require a challenge such as CAPTCHA for suspicious activity. Use a consistent generic error message within each flow to avoid revealing account existence or the reason for denial.
+    - In isolated local tests with the starting settings, verify that each flow rejects attempt six within the window after five counted attempts. Cover both a fixed account across changing IPs and a fixed IP across changing accounts. Verify that denial creates no session and sends no code, and that access resumes once restrictions expire.
 02. **Secrets** Separate environments. Keep private keys in protected server settings or secret stores, outside client bundles and builds. Restrict publishable keys per provider guidance.
 03. **Database** Deny by default. Scope reads and writes per collection or table. Use RLS or equivalent where needed. Document intentional public data. Review exposed Postgres grants, views and functions. Verify ordinary roles independently of administrative service accounts.
 04. **SQL and NoSQL** Bind parameters or use safe query APIs. Allowlist fields, operators and sorting. Avoid concatenating input.
@@ -60,7 +64,7 @@ Separate UI, API, database and deployment evidence. Check sign-in, denial, expir
 24. **Cost** Bound rates, concurrency, deadlines, result sizes and retries. Cap AI, messaging and paid services with alerts and safe exhaustion behavior.
 25. **Input** Validate type, length, bounds and schema server-side. Keep data separate from commands and executable templates. Constrain paths and use safe formats.
 26. **SSRF** Restrict destinations, protocols and redirects. Protect internal networks and metadata services. Bound response time and size and validate incoming data.
-27. **Recovery** Use short-lived single-use recovery tokens. Avoid account disclosure. Reauthenticate sensitive changes and require MFA for privileged accounts.
+27. **Recovery** Use short-lived single-use recovery tokens. Avoid account disclosure. Reauthenticate sensitive changes and require MFA for privileged accounts. Apply the request and verification limits and denial tests in check 01.
 28. **Integrity** Enforce state transitions. Use transactions, atomic constraints and idempotency for payments, bookings and balances. Test partial failures and concurrency locally when authorized.
 29. **Privacy** Minimize collection. Specify purpose, retention, deletion and export. Review analytics, AI and third-party disclosures. Protect stored sensitive data and separate key management.
 30. **Monitoring** Record denials, privilege changes and sensitive operations without secrets. Restrict log access and alteration. Assign alert recipients and response duties.
