@@ -4,19 +4,55 @@
 
 [العربية](README.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md) · [القواعد العربية](skills/secure-vibe-coding/references/secure-build.ar.md)
 
+[![GitHub Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.1.0) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 security checks](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.en.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
+
+[![Codex installation](https://img.shields.io/badge/Codex-installed-137666?style=flat-square)](#compatibility) [![Claude Code installation](https://img.shields.io/badge/Claude%20Code-reported%20install-315887?style=flat-square)](#compatibility) [![Antigravity installation](https://img.shields.io/badge/Antigravity-reported%20install-315887?style=flat-square)](#compatibility)
+
 **Secure Build 1.1** gives AI coding assistants 36 checks for planning a feature, building it, reviewing evidence, fixing approved issues and deciding whether to launch.
 
 For example, when adding private invoices, ask the agent to show where ownership is enforced, how two test accounts are separated and what remains unverified in production.
 
+## Compatibility
+
+| Agent | Install scope | What was verified |
+|---|---|---|
+| Codex | Isolated project | Skills CLI 1.12.1 installed the skill, listed it for Codex and the package passed structural validation. |
+| Claude Code | User-wide, reported | When invoked by name, the agent identified the version, checks, modes and release blockers from the Arabic policy. |
+| Antigravity | User-wide, reported | When invoked by name, the agent summarized the Arabic policy, review boundaries and release criteria. |
+
+Claude Code and Antigravity results come from user-shared responses. Automatic selection and compliance during a full application build remain untested across all three agents.
+
 ## Install
 
-Review [SKILL.md](skills/secure-vibe-coding/SKILL.md) and the linked policies first. With Node.js and the [Skills CLI](https://github.com/vercel-labs/skills), run this from your project and select the intended agent and scope.
+Review [SKILL.md](skills/secure-vibe-coding/SKILL.md) and its references first. With Node.js available, choose one [Skills CLI](https://github.com/vercel-labs/skills) command and select your intended agents when prompted.
+
+**All projects** for your current user and selected agents on this device
 
 ```sh
-npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding
+npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding --global
+```
+
+**One project** from its root directory
+
+```sh
+npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding --project
 ```
 
 For a manual install, copy the entire [secure-vibe-coding](skills/secure-vibe-coding/) folder into your agent's skills directory. Keep its references alongside SKILL.md. For chat tools, attach the full policy in your language and ask the assistant to apply it for the session. For persistent use, save it in supported project instructions after checking length limits. Preserve existing instructions.
+
+## Installation and activation
+
+Installation makes the files available in the chosen scope. Activation means the agent uses those instructions for the current request. Automatic selection depends on the agent and task context. Invoke the skill by name when you want to request it explicitly.
+
+## Post-install check
+
+Start a fresh session within the installation scope. Send this prompt without attaching or pasting the policy.
+
+> Use the installed `secure-vibe-coding` skill by name. Read only its skill file and English reference. Name both files, the policy version, check count and modes. When would you delay launch? What if essential production evidence is missing with no confirmed blocker? Say if you cannot access the files. Do not inspect a project, run commands or edit files.
+
+**Expected result** — The agent identifies `SKILL.md` and `secure-build.en.md`, policy **1.1**, **36 checks** and the five modes below. It recommends delay for open Critical or High issues, exposed secrets without confirmed revocation and replacement, or failed essential controls risking private disclosure or unauthorized financial activity. Missing evidence alone calls for an insufficient-evidence decision and a request for the missing proof.
+
+If the files are unavailable, check the selected agent, installation scope and bundled `references` directory, then open a fresh session.
 
 ## Try it
 
