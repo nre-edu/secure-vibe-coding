@@ -40,6 +40,40 @@ npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding --project
 
 For a manual install, copy the entire [secure-vibe-coding](skills/secure-vibe-coding/) folder into your agent's skills directory. Keep its references alongside SKILL.md. For chat tools, attach the full policy in your language and ask the assistant to apply it for the session. For persistent use, save it in supported project instructions after checking length limits. Preserve existing instructions.
 
+## Updating the skill
+
+Read the [changelog](CHANGELOG.md) and save local edits first. Files on `main` can change while policy version 1.1 stays the same. If pinned to a tag or commit, review the tracked source before switching. The v1.1.0 release archive stays unchanged.
+
+For [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) installations, check the source first.
+
+```sh
+npx skills check --source nre-edu/secure-vibe-coding
+```
+
+**Global installation** — Update only this skill for your user.
+
+```sh
+npx skills update secure-vibe-coding --global
+```
+
+**Project installation** — Run from the project root.
+
+```sh
+npx skills update secure-vibe-coding --project
+```
+
+For manual installs, compare the [complete folder](skills/secure-vibe-coding/) with your copy and merge changes while preserving local edits. Start a new session after updating. Review any separate copies in files such as `AGENTS.md` independently.
+
+### Optional notice when starting a project
+
+Off by default. Update older installations first. For one project, send this at kickoff. To repeat it for future projects, save it in trusted personal preferences if supported.
+
+> When starting a new project, use secure-vibe-coding. I authorize running its installed checker once to contact the public GitHub API and compare the skill files with main. Notify me of differences or a failed check. Never install updates automatically.
+
+The assistant must load the skill at project start and have access to Node.js 18 or later. No background service runs. Remove the preference or explicitly skip a check to opt out. Read-only reviews skip it.
+
+The [checker](skills/secure-vibe-coding/scripts/check-update.mjs) requests the repository file tree once from GitHub and compares the skill files locally. It sends no file contents or credentials. Differences can reflect an upstream update or local edits. On failure or a five-second timeout, the assistant reports that freshness is unknown and continues.
+
 ## Installation and activation
 
 Installation makes the files available in the chosen scope. Activation means the agent uses those instructions for the current request. Automatic selection depends on the agent and task context. Invoke the skill by name when you want to request it explicitly.
@@ -72,7 +106,7 @@ Start a new session. In Codex, invoke `$secure-vibe-coding`. In other tools sele
 
 The policy covers identity and data (01–12), integrations and AI (13–20), and development and operations (21–36). Each row records Pass, Fail, Partial, Unknown or N/A with scope and evidence. A browser test alone cannot establish database isolation.
 
-This package contains instructions only. It runs no scanner and installs no additional skills. Use synthetic data and redact secrets. High-risk launches warrant independent security review.
+The optional checker compares skill files only. The skill runs no security scanner and installs no additional skills. Use synthetic data and redact secrets. High-risk launches warrant independent security review.
 
 ## Credits and guidance
 
