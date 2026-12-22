@@ -2,6 +2,17 @@
 
 [English guide](README.md) · [الدليل العربي](README.ar.md)
 
+## [v1.2.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.2.0)
+
+[Compare with v1.1.1](https://github.com/nre-edu/secure-vibe-coding/compare/v1.1.1...v1.2.0)
+
+- Added Arabic and English hosting guides under seven existing controls. The total remains 36.
+- Added evidence criteria for private configuration, uploads, backups, deployment artifacts, hosting restrictions and rollback. Reviews stay offline and require pre-sanitized evidence.
+- Included both guides in the opt-in update check and fixed invocation through directory links.
+- أضفنا دليلين للاستضافة والنشر ضمن سبعة بنود قائمة، مع بقاء العدد 36.
+- وضّحنا عزل الإعدادات والملفات والنسخ، ومراجعة الحزمة وقيود الاستضافة والتراجع. بقيت المراجعة محلية والأدلة منقّحة مسبقًا.
+- شمل فحص التحديث الاختياري الدليلين وأصلحنا تشغيله من مسارات المجلدات المرتبطة.
+
 ## [v1.1.1](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.1.1)
 
 Policy **1.1.1** · **36** checks · [Compare with v1.1.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.1.0...v1.1.1)

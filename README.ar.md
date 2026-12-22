@@ -4,13 +4,19 @@
 
 [English](README.md) · [القواعد العربية الكاملة](skills/secure-vibe-coding/references/secure-build.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md)
 
-[![GitHub Release v1.1.1](https://img.shields.io/badge/release-v1.1.1-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.1.1) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 فحصًا](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.ar.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
+[![GitHub Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.2.0) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 فحصًا](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.ar.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
 
 [![Codex • تم التثبيت](https://img.shields.io/badge/Codex-installed-137666?style=flat-square)](#التوافق) [![Claude Code • تم التثبيت](https://img.shields.io/badge/Claude%20Code-reported%20install-315887?style=flat-square)](#التوافق) [![Antigravity • تم التثبيت](https://img.shields.io/badge/Antigravity-reported%20install-315887?style=flat-square)](#التوافق)
 
-تضم مهارة **Secure Vibe Coding** الإصدار 1.1.1 من قواعد البناء الآمن. تساعدك على تطبيق 36 فحصًا من تخطيط الميزة إلى قرار الإطلاق.
+تضم مهارة **Secure Vibe Coding** الإصدار 1.2.0 من قواعد البناء الآمن. تساعدك على تطبيق 36 فحصًا من تخطيط الميزة إلى قرار الإطلاق.
 
 مثلًا، عند إضافة فواتير خاصة، اطلب من المساعد تحديد أين يتحقق الخادم من ملكية الفاتورة، وكيف يثبت عزل حسابين تجريبيين، وما الذي يحتاج دليلًا من بيئة الإنتاج.
+
+## الاستضافة والنشر الآمن
+
+[دليل النشر العربي](skills/secure-vibe-coding/references/secure-deployment.ar.md) · [English guide](skills/secure-vibe-coding/references/secure-deployment.en.md)
+
+جرّب «خطّط لنقل الموقع إلى استضافة مشتركة. حدّد ما يجب حفظه خارج public_html، وما يدخل في حزمة النشر، والأدلة الناقصة. توقّف قبل النشر». يشمل الدليل الاستضافة الثابتة والحاويات والمنصات المُدارة أيضًا. تندرج النتائج تحت البنود 02 و14 و20 و31 و32 و33 و36. في أدوات المحادثة أرفق القواعد ودليل النشر معًا عند تجهيز الإصدار.
 
 ## حدود المراجعة الآمنة
 
@@ -46,7 +52,7 @@ npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding --project
 
 ## تحديث المهارة
 
-راجع [سجل التغييرات](CHANGELOG.md) واحفظ أي تعديلات محلية قبل التحديث. يمكن أن تتغيّر ملفات `main` دون تغيير إصدار القواعد 1.1.1. إذا كنت تستخدم نسخة مثبتة على وسم أو التزام محدد، راجع المصدر قبل تغيير النسخة. حزمة الإصدار v1.1.1 تبقى كما نُشرت.
+راجع [سجل التغييرات](CHANGELOG.md) واحفظ أي تعديلات محلية قبل التحديث. يمكن أن تتغيّر ملفات `main` دون تغيير إصدار القواعد 1.2.0. إذا كنت تستخدم نسخة مثبتة على وسم أو التزام محدد، راجع المصدر قبل تغيير النسخة. حزمة الإصدار v1.2.0 تبقى كما نُشرت.
 
 للتثبيت عبر [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update)، افحص المصدر أولًا.
 
@@ -88,7 +94,7 @@ npx skills update secure-vibe-coding --project
 
 > استخدم مهارة `secure-vibe-coding` المثبتة بالاسم. اقرأ ملف المهارة والمرجع العربي فقط. اذكر اسمي الملفين وإصدار القواعد وعدد الفحوصات وأوضاع العمل. متى توصي بتأجيل الإطلاق؟ وماذا لو غاب دليل أساسي من الإنتاج دون وجود مانع مؤكّد؟ إذا تعذّر الوصول للملفات، اذكر ذلك. لا تفحص مشروعًا ولا تشغّل أوامر ولا تعدّل ملفات.
 
-**النتيجة المتوقعة** أن يذكر المساعد `SKILL.md` و`secure-build.ar.md`، والإصدار **1.1.1** و**36 فحصًا** والأوضاع الخمسة الواردة أدناه. يوصي بالتأجيل عند وجود مشكلة Critical أو High مفتوحة، أو سر مكشوف لم يتأكد إبطاله واستبداله، أو فشل حماية أساسية يعرّض بيانات خاصة أو عمليات مالية للخطر. عند نقص الدليل وحده يطلب الدليل الناقص ويعلّق التوصية بالجاهزية.
+**النتيجة المتوقعة** أن يذكر المساعد `SKILL.md` و`secure-build.ar.md`، والإصدار **1.2.0** و**36 فحصًا** والأوضاع الخمسة الواردة أدناه. يوصي بالتأجيل عند وجود مشكلة Critical أو High مفتوحة، أو سر مكشوف لم يتأكد إبطاله واستبداله، أو فشل حماية أساسية يعرّض بيانات خاصة أو عمليات مالية للخطر. عند نقص الدليل وحده يطلب الدليل الناقص ويعلّق التوصية بالجاهزية.
 
 إذا لم يجد المساعد الملفات، تحقّق من الأداة المختارة ونطاق التثبيت ووجود مجلد `references`، ثم افتح جلسة جديدة.
 

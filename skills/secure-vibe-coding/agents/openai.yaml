@@ -1,6 +1,6 @@
 interface:
   display_name: "Secure Vibe Coding"
-  short_description: "Build securely and review 36 release controls"
+  short_description: "Secure builds, hosting and deployment with 36 checks"
   default_prompt: "Use $secure-vibe-coding to plan the security controls for my next feature. Do not make changes."
   brand_color: "#42E6BB"
   icon_small: "./assets/logo.svg"

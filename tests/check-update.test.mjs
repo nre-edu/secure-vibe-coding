@@ -50,3 +50,11 @@ test('ignore unknown text and use only one fixed public endpoint', async () => {
   assert.equal(status,'current');
   assert.deepEqual(calls,[['https://api.github.com/repos/nre-edu/secure-vibe-coding/git/trees/main?recursive=1','error',['User-Agent']]]);
 });
+
+test('both deployment guides participate in the content comparison', async () => {
+  for (const lang of ['ar', 'en']) {
+    const path = prefix + 'references/secure-deployment.' + lang + '.md';
+    assert.equal(await check(args,ok(tree.filter(e => e.path !== path))), 'different');
+    assert.equal(await check(args,ok(tree.map(e => e.path === path ? {...e,sha:'1'.repeat(40)} : e))), 'different');
+  }
+});

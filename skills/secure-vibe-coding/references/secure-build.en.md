@@ -1,4 +1,4 @@
-# Secure Build 1.1.1 for coding assistants
+# Secure Build 1.2.0 for coding assistants
 
 Stay within the user's scope throughout the task. Respond in their language, preserve technical names and explain impact in terms the project owner can understand.
 
@@ -39,7 +39,7 @@ Separate UI, API, database and deployment evidence. Check sign-in, denial, expir
     - Apply the same limits to login, OTP requests, resends and verification, and account recovery requests and token verification. Keep request counters separate from verification counters. Count every send request. Issuing a new code must not reset failed verification attempts.
     - Use increasing delays or progressively longer temporary lockouts with an upper bound. Never impose permanent lockout for these failures. Require a challenge such as CAPTCHA for suspicious activity. Use a consistent generic error message within each flow to avoid revealing account existence or the reason for denial.
     - In isolated local tests with the starting settings, verify that each flow rejects attempt six within the window after five counted attempts. Cover both a fixed account across changing IPs and a fixed IP across changing accounts. Verify that denial creates no session and sends no code, and that access resumes once restrictions expire.
-02. **Secrets** Separate environments. Keep private keys in protected server settings or secret stores, outside client bundles and builds. Restrict publishable keys per provider guidance.
+02. **Secrets** Separate environments. Keep private keys in protected server settings or secret stores, outside client bundles and builds. Restrict publishable keys per provider guidance. Keep sensitive files outside all public web roots and published paths, or use a server-side secret store. Ship configuration examples with dummy values only.
 03. **Database** Deny by default. Scope reads and writes per collection or table. Use RLS or equivalent where needed. Document intentional public data. Review exposed Postgres grants, views and functions. Verify ordinary roles independently of administrative service accounts.
 04. **SQL and NoSQL** Bind parameters or use safe query APIs. Allowlist fields, operators and sorting. Avoid concatenating input.
 05. **Pricing** Validate quantities, currency and limits. Compute discounts, taxes and totals on the server from trusted records with appropriate precision.
@@ -51,13 +51,13 @@ Separate UI, API, database and deployment evidence. Check sign-in, denial, expir
 11. **Sessions** Configure HttpOnly, Secure and SameSite appropriately. Rotate identifiers on login and privilege changes. Enforce expiry and revocation on logout and recovery.
 12. **Tokens** Limit lifetime and scope. Validate validity, issuer and audience as applicable. Use mobile secure storage. Avoid persisting session tokens in JavaScript-readable storage.
 13. **Webhooks** Verify provider signatures and freshness before mutation. Prevent duplicate effects. Match order, amount, currency and recipient before confirming payment.
-14. **Uploads** Validate actual type, size, count and expanded size. Generate safe names, isolate storage from execution and scan or re-encode as appropriate.
+14. **Uploads** Validate actual type, size, count and expanded size. Generate safe names, isolate storage from execution and scan or re-encode as appropriate. Isolate uploads from the web root and executable directories. Authorize private downloads and separate intentionally public assets.
 15. **Cloud storage** Default to private. Authorize short-lived links. Separate public assets and prevent listing private files.
 16. **Prompt injection** Separate application instructions from data. Authorize retrieval and strip secrets before model access. Prevent retrieved content from changing permissions, choosing tools or selecting destinations. Validate output structure, fields and values against an allowlist before use or display. When testing is authorized, use synthetic conflicting content and verify it causes no action.
 17. **Agents** Scope tools, arguments and data to the user. Enforce permissions outside the model. Bind human approval to final sensitive actions and parameters. Renew approval when target or impact changes.
 18. **Passwords** Use managed identity or maintained password hashing such as Argon2id with unique salts and appropriate parameters. Avoid plaintext and fast hashes alone. Document provider responsibilities and avoid parallel password stores.
 19. **Errors** Disable production debugging. Return safe messages and trace IDs. Protect and redact diagnostic logs.
-20. **Git and secrets** Exclude sensitive files from tracking. Assess repository, history and build coverage only through a trusted, pre-sanitized summary identifying scope, revision and outcome. Allow only a safe ID or sanitized path, line number, credential class and remediation status per finding. Never inspect raw history, diffs, logs or scanner output for credentials. Never request matched text, even partially. Mark missing safe evidence Unknown and request a sanitized summary. For confirmed exposure recommend revocation, replacement and usage review even after removal.
+20. **Git and secrets** Exclude sensitive files from tracking. Assess repository, history and build coverage only through a trusted, pre-sanitized summary identifying scope, revision and outcome. Allow only a safe ID or sanitized path, line number, credential class and remediation status per finding. Never inspect raw history, diffs, logs or scanner output for credentials. Never request matched text, even partially. Mark missing safe evidence Unknown and request a sanitized summary. For confirmed exposure recommend revocation, replacement and usage review even after removal. Track only secret-free configuration templates for sensitive settings. Keep Git exclusions separate from release packaging rules.
 21. **Dependencies** Verify package identity, provenance, maintenance and compatibility. Use supported lockfiles. Review advisories, transitive dependencies and install scripts.
 22. **Transport** Enforce HTTPS and certificate validation. Avoid mixed content. Check affected domains before enabling HSTS.
 23. **Headers** Minimize CORS origins, methods and headers. Enforce authorization independently. Configure CSP, framing, nosniff, referrer and cache policies.
@@ -68,12 +68,12 @@ Separate UI, API, database and deployment evidence. Check sign-in, denial, expir
 28. **Integrity** Enforce state transitions. Use transactions, atomic constraints and idempotency for payments, bookings and balances. Test partial failures and concurrency locally when authorized.
 29. **Privacy** Minimize collection. Specify purpose, retention, deletion and export. Review analytics, AI and third-party disclosures. Protect stored sensitive data and separate key management.
 30. **Monitoring** Record denials, privilege changes and sensitive operations without secrets. Restrict log access and alteration. Assign alert recipients and response duties.
-31. **Recovery planning** Define restoration time and tolerable data loss. Verify protected isolated backups and evidence of successful separate restoration.
-32. **Delivery** Minimize CI permissions. Isolate deployment secrets from untrusted contributions. Pin build inputs, protect branches and releases and verify artifact origin.
-33. **Infrastructure** Separate dev, test and production identities and data. Review service rights, management ports, networks, updates and deployment drift.
+31. **Recovery planning** Define restoration time and tolerable data loss. Verify protected isolated backups and evidence of successful separate restoration. Keep backups, archives and database exports outside web paths and public deployment targets. Restrict restore access.
+32. **Delivery** Minimize CI permissions. Isolate deployment secrets from untrusted contributions. Pin build inputs, protect branches and releases and verify artifact origin. Publish only allowlisted outputs. Require a sanitized final artifact inventory covering hidden files, links and leftover releases.
+33. **Infrastructure** Separate dev, test and production identities and data. Review service rights, management ports, networks, updates and deployment drift. Identify the hosting model, effective document roots, aliases and read restrictions such as open_basedir. Pause affected steps if safe isolation is unavailable.
 34. **Platforms** Review mobile permissions, deep links, WebViews and local copies. Check PWA service workers, account switches, logout caches and notifications. Verify server actions and data policies behind visual builders.
 35. **Regression** Cover allowed and denied behavior for sensitive changes. Check separation of accounts or tenants where applicable. Verify denial leaves data unchanged.
-36. **Release and response** Review migration compatibility, rollback or recovery, response ownership, feature shutdown and post-release health checks.
+36. **Release and response** Review migration compatibility, rollback or recovery, response ownership, feature shutdown and post-release health checks. Plan evidence of configuration loading, file isolation and core functionality, with rollback criteria. Perform live verification only with explicit authorization covering it.
 
 ## Evidence and recommendation
 

@@ -1,6 +1,6 @@
 // Node.js 18+. No dependencies, local writes, credentials or installer calls.
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const prefix = 'skills/secure-vibe-coding/';
 const endpoint = 'https://api.github.com/repos/nre-edu/secure-vibe-coding/git/trees/main?recursive=1';
 const files = ['SKILL.md', 'LICENSE', 'agents/openai.yaml', 'assets/logo.svg',
-  'references/secure-build.ar.md', 'references/secure-build.en.md', 'scripts/check-update.mjs'];
+  'references/secure-build.ar.md', 'references/secure-build.en.md',
+  'references/secure-deployment.ar.md', 'references/secure-deployment.en.md', 'scripts/check-update.mjs'];
 
 // Git's public blob identifier lets us compare content without uploading local files.
 function blob(bytes) {
@@ -56,6 +57,17 @@ export async function check(args, request = globalThis.fetch) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+async function isEntryPoint(arg) {
+  if (!arg) return false;
+  const ownPath = fileURLToPath(import.meta.url);
+  if (resolve(arg) === ownPath) return true;
+  try {
+    return await realpath(arg) === await realpath(ownPath);
+  } catch {
+    return false;
+  }
+}
+
+if (await isEntryPoint(process.argv[1])) {
   console.log(await check(process.argv.slice(2)));
 }
