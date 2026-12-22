@@ -22,12 +22,28 @@ export async function check(args, request = globalThis.fetch) {
       headers: { 'User-Agent': 'secure-vibe-coding-check' },
       signal: AbortSignal.timeout(5000), redirect: 'error'
     });
-    if (!response.ok) return 'unavailable';
-    const data = await response.json();
+    if (!response.ok || !/^application\/json\b/i.test(response.headers.get('content-type') || '')) return 'unavailable';
+    const chunks = [];
+    let length = 0;
+    for await (const part of response.body) {
+      length += part.length;
+      if (length > 262144) return 'unavailable';
+      chunks.push(part);
+    }
+    const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     if (data.truncated !== false || !Array.isArray(data.tree)) return 'unavailable';
-    const entries = data.tree.filter(e => e.type === 'blob' && e.path.startsWith(prefix));
+    // Untrusted metadata never selects a local path, URL, command or message.
+    const entries = [];
+    for (const e of data.tree) {
+      if (typeof e?.path !== 'string') return 'unavailable';
+      if (!e.path.startsWith(prefix) || e.type === 'tree') continue;
+      if (e.type !== 'blob' || e.mode !== '100644' || !/^[0-9a-f]{40}$/.test(e.sha) ||
+          typeof e.sha !== 'string' || !/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(e.path) ||
+          e.path.split('/').some(p => p === '.' || p === '..')) return 'unavailable';
+      entries.push(e);
+    }
     const index = new Map(entries.map(e => [e.path.slice(prefix.length), e.sha]));
-    if (!index.has('SKILL.md') || entries.some(e => !/^[0-9a-f]{40}$/.test(e.sha))) return 'unavailable';
+    if (!index.has('SKILL.md') || index.size !== entries.length) return 'unavailable';
     if (index.size !== files.length || files.some(name => !index.has(name))) return 'different';
     for (const name of files) {
       const bytes = await readFile(resolve(root, name));

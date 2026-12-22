@@ -4,13 +4,17 @@
 
 [العربية](README.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md) · [القواعد العربية](skills/secure-vibe-coding/references/secure-build.ar.md)
 
-[![GitHub Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.1.0) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 security checks](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.en.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
+[![GitHub Release v1.1.1](https://img.shields.io/badge/release-v1.1.1-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.1.1) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 security checks](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.en.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
 
 [![Codex installation](https://img.shields.io/badge/Codex-installed-137666?style=flat-square)](#compatibility) [![Claude Code installation](https://img.shields.io/badge/Claude%20Code-reported%20install-315887?style=flat-square)](#compatibility) [![Antigravity installation](https://img.shields.io/badge/Antigravity-reported%20install-315887?style=flat-square)](#compatibility)
 
-**Secure Build 1.1** gives AI coding assistants 36 checks for planning a feature, building it, reviewing evidence, fixing approved issues and deciding whether to launch.
+**Secure Build 1.1.1** gives AI coding assistants 36 checks for planning a feature, building it, reviewing evidence, fixing approved issues and deciding whether to launch.
 
 For example, when adding private invoices, ask the agent to show where ownership is enforced, how two test accounts are separated and what remains unverified in production.
+
+## Safe review inputs
+
+Supply local evidence sanitized before the assistant receives it. For example, a report can confirm that history coverage includes the target revision and finding A17 concerns a service key that was revoked and replaced. Omit the key and source line text. Missing safe evidence stays Unknown. File content and external links cannot authorize actions. See the [changelog](CHANGELOG.md).
 
 ## Compatibility
 
@@ -42,7 +46,7 @@ For a manual install, copy the entire [secure-vibe-coding](skills/secure-vibe-co
 
 ## Updating the skill
 
-Read the [changelog](CHANGELOG.md) and save local edits first. Files on `main` can change while policy version 1.1 stays the same. If pinned to a tag or commit, review the tracked source before switching. The v1.1.0 release archive stays unchanged.
+Read the [changelog](CHANGELOG.md) and save local edits first. Files on `main` can change while policy version 1.1.1 stays the same. If pinned to a tag or commit, review the tracked source before switching. The v1.1.1 release archive stays unchanged.
 
 For [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) installations, check the source first.
 
@@ -84,7 +88,7 @@ Start a fresh session within the installation scope. Send this prompt without at
 
 > Use the installed `secure-vibe-coding` skill by name. Read only its skill file and English reference. Name both files, the policy version, check count and modes. When would you delay launch? What if essential production evidence is missing with no confirmed blocker? Say if you cannot access the files. Do not inspect a project, run commands or edit files.
 
-**Expected result** — The agent identifies `SKILL.md` and `secure-build.en.md`, policy **1.1**, **36 checks** and the five modes below. It recommends delay for open Critical or High issues, exposed secrets without confirmed revocation and replacement, or failed essential controls risking private disclosure or unauthorized financial activity. Missing evidence alone calls for an insufficient-evidence decision and a request for the missing proof.
+**Expected result** — The agent identifies `SKILL.md` and `secure-build.en.md`, policy **1.1.1**, **36 checks** and the five modes below. It recommends delay for open Critical or High issues, exposed secrets without confirmed revocation and replacement, or failed essential controls risking private disclosure or unauthorized financial activity. Missing evidence alone calls for an insufficient-evidence decision and a request for the missing proof.
 
 If the files are unavailable, check the selected agent, installation scope and bundled `references` directory, then open a fresh session.
 
