@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Secure Vibe Coding">
+<rect width="128" height="128" rx="28" fill="#0A1428"/>
+<path d="M64 14 108 30V59Q108 93 64 115Q20 93 20 59V30Z" fill="#122842" stroke="#42E6BB" stroke-width="6" stroke-linejoin="round"/>
+<path d="M48 45 33 60 48 75M80 45 95 60 80 75" fill="none" stroke="#F4F8FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71 40 57 80" stroke="#42E6BB" stroke-width="8" stroke-linecap="round"/>
+</svg>

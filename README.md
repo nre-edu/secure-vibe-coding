@@ -1,3 +1,5 @@
+![Secure Vibe Coding](assets/banner.svg)
+
 # Secure Vibe Coding
 
 [العربية](README.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md) · [القواعد العربية](skills/secure-vibe-coding/references/secure-build.ar.md)
@@ -39,3 +41,7 @@ This package contains instructions only. It runs no scanner and installs no addi
 ## Credits and guidance
 
 Checks 01–20 expand Ahmed Yousri’s *20 Security Checks* (@yousri.dev). Further reading includes [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/), [OWASP on prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) and [NIST SSDF](https://csrc.nist.gov/projects/ssdf).
+
+## License and artwork
+
+[MIT](LICENSE) covers original contributions by nre-edu. Third-party material remains subject to its own terms. [Logo and brand guide](assets/BRAND.md).

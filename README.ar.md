@@ -1,3 +1,5 @@
+![Secure Vibe Coding](assets/banner.svg)
+
 # البناء الآمن مع مساعدات البرمجة
 
 [English](README.md) · [القواعد العربية الكاملة](skills/secure-vibe-coding/references/secure-build.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md)
@@ -39,3 +41,7 @@ npx skills add nre-edu/secure-vibe-coding --skill secure-vibe-coding
 ## الشكر والمراجع
 
 توسّع البنود 01–20 قائمة *20 Security Checks* لأحمد يسري (@yousri.dev). للمزيد راجع [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) و[إرشادات OWASP لحقن التعليمات](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) و[NIST SSDF](https://csrc.nist.gov/projects/ssdf).
+
+## الترخيص والهوية
+
+تشمل رخصة [MIT](LICENSE) المساهمات الأصلية لـ nre-edu. تحتفظ مواد الأطراف الأخرى بشروطها الخاصة. [الشعار ودليل الهوية](assets/BRAND.md).

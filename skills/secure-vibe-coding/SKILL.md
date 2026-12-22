@@ -1,6 +1,7 @@
 ---
 name: secure-vibe-coding
 description: "Plan and build secure application features, perform read-only security reviews, fix approved issues, or evaluate launch readiness using 36 checks. Use for authentication, access control, payments, files, AI integrations, and release reviews. يدعم البناء الآمن ومراجعة التطبيقات قبل الإطلاق."
+license: MIT for original contributions by nre-edu. See LICENSE and credits in the repository.
 metadata:
   version: "1.1"
 ---
