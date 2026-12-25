@@ -14,7 +14,7 @@ test('each language resolves both references and maps exactly 36 ordered control
       const name = 'references/secure-' + kind + '.' + lang + '.md';
       assert.ok(entry.includes('](' + name + ')'));
       const body = read(name);
-      assert.ok(body.split('\n')[0].includes('1.2.0'));
+      assert.ok(body.split('\n')[0].includes('1.3.0'));
       return body;
     });
     const ids = Array.from(base.matchAll(/^(\d\d)\. /gm), m => Number(m[1]));

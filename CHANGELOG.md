@@ -2,6 +2,15 @@
 
 [English guide](README.md) · [الدليل العربي](README.ar.md)
 
+## [v1.3.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.3.0)
+
+[Compare with v1.2.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.2.0...v1.3.0)
+
+- Strengthened password and reset policies, production secrets, database roles, HTTPS and form/API quotas. Added approval and verification steps for dependency fixes and unused components.
+- Added Additional Security Findings after the 36 rows. Confirmed blockers and material gaps affect release decisions. Offline reviews, sanitized evidence and deployment guides remain in force.
+- شدّدنا حماية كلمات المرور والاستعادة وأسرار الإنتاج وصلاحيات قاعدة البيانات والنقل وحصص النماذج وواجهات API. أضفنا شروط الموافقة والتحقق لتحديث الاعتماديات وتقليل المكونات غير اللازمة.
+- أضفنا قسمًا لمخاطر المجال بعد جدول الـ36 بندًا مع إدراج أثرها في قرار الإطلاق. احتفظنا بالمراجعة المحلية وتنقيح الأدلة ودليلَي النشر.
+
 ## [v1.2.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.2.0)
 
 [Compare with v1.1.1](https://github.com/nre-edu/secure-vibe-coding/compare/v1.1.1...v1.2.0)

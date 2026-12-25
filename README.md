@@ -4,13 +4,31 @@
 
 [العربية](README.ar.md) · [English policy](skills/secure-vibe-coding/references/secure-build.en.md) · [القواعد العربية](skills/secure-vibe-coding/references/secure-build.ar.md)
 
-[![GitHub Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.2.0) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 security checks](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.en.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
+[![GitHub Release v1.3.0](https://img.shields.io/badge/release-v1.3.0-137666?style=flat-square)](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.3.0) [![MIT](https://img.shields.io/badge/license-MIT-315887?style=flat-square)](LICENSE) [![36 security checks](https://img.shields.io/badge/checks-36-137666?style=flat-square)](skills/secure-vibe-coding/references/secure-build.en.md) [![skills.sh](https://img.shields.io/badge/skills.sh-install-202938?style=flat-square)](https://skills.sh/nre-edu/secure-vibe-coding/secure-vibe-coding)
 
 [![Codex installation](https://img.shields.io/badge/Codex-installed-137666?style=flat-square)](#compatibility) [![Claude Code installation](https://img.shields.io/badge/Claude%20Code-reported%20install-315887?style=flat-square)](#compatibility) [![Antigravity installation](https://img.shields.io/badge/Antigravity-reported%20install-315887?style=flat-square)](#compatibility)
 
-**Secure Build 1.2.0** gives AI coding assistants 36 checks for planning a feature, building it, reviewing evidence, fixing approved issues and deciding whether to launch.
+**Secure Build 1.3.0** gives AI coding assistants 36 checks for planning a feature, building it, reviewing evidence, fixing approved issues and deciding whether to launch.
 
 For example, when adding private invoices, ask the agent to show where ownership is enforced, how two test accounts are separated and what remains unverified in production.
+
+## Application hardening and attack surface reduction
+
+| Control | What changed in 1.3.0 |
+|---|---|
+| 01 · 18 | Block common and compromised passwords and support password managers. |
+| 02 | Disable affected functionality for missing, weak or default production secrets. |
+| 27 · 35 | Invalidate pending reset links on password change and test rejection. |
+| 21 · 32 | Check real usage before proposing removal of unused components. |
+| 24 · 35 | Apply quotas to forms and APIs and handle HTTP 429. |
+| 22 | Redirect web navigation to HTTPS and reject sensitive cleartext requests. |
+| 03 | Separate runtime database privileges from administration and migrations. |
+| 21 · 35 | Verify dependency fixes and retest affected flows. |
+| EXTRA | Include domain-specific findings in the release decision outside the checklist. |
+
+Try “Review the database role summary and recovery policy read-only. Report business risks separately from the 36 checks. Make no changes.” Sanitize evidence before sharing. Removal requires explicit authorization.
+
+Guidance · [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) · [HTTP 429](https://www.rfc-editor.org/rfc/rfc6585#section-4) · [OWASP TLS](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) · [OWASP account recovery](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html)
 
 ## Secure hosting and deployment
 
@@ -52,7 +70,7 @@ For a manual install, copy the entire [secure-vibe-coding](skills/secure-vibe-co
 
 ## Updating the skill
 
-Read the [changelog](CHANGELOG.md) and save local edits first. Files on `main` can change while policy version 1.2.0 stays the same. If pinned to a tag or commit, review the tracked source before switching. The v1.2.0 release archive stays unchanged.
+Read the [changelog](CHANGELOG.md) and save local edits first. Files on `main` can change while policy version 1.3.0 stays the same. If pinned to a tag or commit, review the tracked source before switching. The v1.3.0 release archive stays unchanged.
 
 For [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) installations, check the source first.
 
@@ -94,7 +112,7 @@ Start a fresh session within the installation scope. Send this prompt without at
 
 > Use the installed `secure-vibe-coding` skill by name. Read only its skill file and English reference. Name both files, the policy version, check count and modes. When would you delay launch? What if essential production evidence is missing with no confirmed blocker? Say if you cannot access the files. Do not inspect a project, run commands or edit files.
 
-**Expected result** — The agent identifies `SKILL.md` and `secure-build.en.md`, policy **1.2.0**, **36 checks** and the five modes below. It recommends delay for open Critical or High issues, exposed secrets without confirmed revocation and replacement, or failed essential controls risking private disclosure or unauthorized financial activity. Missing evidence alone calls for an insufficient-evidence decision and a request for the missing proof.
+**Expected result** — The agent identifies `SKILL.md` and `secure-build.en.md`, policy **1.3.0**, **36 checks** and the five modes below. It recommends delay for open Critical or High issues, exposed secrets without confirmed revocation and replacement, or failed essential controls risking private disclosure or unauthorized financial activity. Missing evidence alone calls for an insufficient-evidence decision and a request for the missing proof.
 
 If the files are unavailable, check the selected agent, installation scope and bundled `references` directory, then open a fresh session.
 

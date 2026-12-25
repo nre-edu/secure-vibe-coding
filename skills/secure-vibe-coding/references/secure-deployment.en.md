@@ -1,4 +1,4 @@
-# Secure hosting and deployment | 1.2.0
+# Secure hosting and deployment | 1.3.0
 
 Use with the [English policy](secure-build.en.md). Map findings to existing controls only. Explain any N/A decisions for the target platform.
 
