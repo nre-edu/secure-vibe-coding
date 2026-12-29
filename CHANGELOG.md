@@ -2,6 +2,15 @@
 
 [English guide](README.md) · [الدليل العربي](README.ar.md)
 
+## [v1.4.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.4.0)
+
+[Compare with v1.3.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.3.0...v1.4.0)
+
+- Added bilingual guidance for numeric boundaries, concurrency and replay, client exposure paths, protected profile fields, regression evidence and credential incidents. Both guides participate in optional update checks.
+- Preserved 36 controls, offline reviews and pre-sanitized evidence. Added isolated synthetic tests.
+- أضفنا دليلين لحدود القيم والتزامن ومنع التكرار ومسارات التسريب والحقول المحمية وإثبات الإصلاح وحوادث المفاتيح، وشملهما التحقق الاختياري من التحديث.
+- أبقينا البنود الـ36 والمراجعة المحلية وتنقيح الأدلة مسبقًا، وأضفنا اختبارات معزولة ببيانات وهمية.
+
 ## [v1.3.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.3.0)
 
 [Compare with v1.2.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.2.0...v1.3.0)

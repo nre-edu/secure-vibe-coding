@@ -58,3 +58,11 @@ test('both deployment guides participate in the content comparison', async () =>
     assert.equal(await check(args,ok(tree.map(e => e.path === path ? {...e,sha:'1'.repeat(40)} : e))), 'different');
   }
 });
+
+test('business guides are tracked independently in Arabic and English', async () => {
+  for (const lang of ['ar','en']) {
+    const path = prefix + 'references/business-logic-security.' + lang + '.md';
+    assert.equal(await check(args,ok(tree.filter(e => e.path !== path))), 'different');
+    assert.equal(await check(args,ok(tree.map(e => e.path === path ? {...e,sha:'2'.repeat(40)} : e))), 'different');
+  }
+});

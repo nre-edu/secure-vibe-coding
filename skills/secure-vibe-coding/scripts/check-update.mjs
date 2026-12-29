@@ -9,7 +9,8 @@ const prefix = 'skills/secure-vibe-coding/';
 const endpoint = 'https://api.github.com/repos/nre-edu/secure-vibe-coding/git/trees/main?recursive=1';
 const files = ['SKILL.md', 'LICENSE', 'agents/openai.yaml', 'assets/logo.svg',
   'references/secure-build.ar.md', 'references/secure-build.en.md',
-  'references/secure-deployment.ar.md', 'references/secure-deployment.en.md', 'scripts/check-update.mjs'];
+  'references/secure-deployment.ar.md', 'references/secure-deployment.en.md',
+  'references/business-logic-security.ar.md', 'references/business-logic-security.en.md', 'scripts/check-update.mjs'];
 
 // Git's public blob identifier lets us compare content without uploading local files.
 function blob(bytes) {
