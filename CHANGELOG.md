@@ -2,6 +2,13 @@
 
 [English guide](README.md) · [الدليل العربي](README.ar.md)
 
+## [v1.4.1](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.4.1)
+
+[Compare with v1.4.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.4.0...v1.4.1)
+
+- Addressed Snyk W013 by expressing hosting requirements as evidence criteria. Operational changes and rollback belong to the authorized hosting operator. Live checks need separate authorization. Added bilingual regression tests and retained all 36 checks. External reassessment remains unconfirmed.
+- استجابةً لملاحظة Snyk W013 صغنا متطلبات الاستضافة كشروط قبول تدعمها الأدلة. تغييرات التشغيل والتراجع من اختصاص مسؤول الاستضافة المخوّل، والتحقق الحي يتطلب إذنًا منفصلًا. أضفنا اختبارات باللغتين وأبقينا البنود الـ36. لم تتأكد نتيجة إعادة الفحص الخارجي.
+
 ## [v1.4.0](https://github.com/nre-edu/secure-vibe-coding/releases/tag/v1.4.0)
 
 [Compare with v1.3.0](https://github.com/nre-edu/secure-vibe-coding/compare/v1.3.0...v1.4.0)

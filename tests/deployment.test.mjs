@@ -14,7 +14,7 @@ test('each language resolves both references and maps exactly 36 ordered control
       const name = 'references/secure-' + kind + '.' + lang + '.md';
       assert.ok(entry.includes('](' + name + ')'));
       const body = read(name);
-      assert.ok(body.split('\n')[0].includes('1.4.0'));
+      assert.ok(body.split('\n')[0].includes('1.4.1'));
       return body;
     });
     const ids = Array.from(base.matchAll(/^(\d\d)\. /gm), m => Number(m[1]));
@@ -34,4 +34,32 @@ test('update helper returns disabled through a linked skill directory without op
       assert.equal(result.trim(),'disabled');
     } finally { unlinkSync(link); }
   } finally { rmdirSync(tmp); }
+});
+
+test('hosting advice keeps service changes with the operator in both workflows',()=>{
+  for(const [lang,scope,owner,live] of [
+    ['en','Hosting guidance is advisory only','hosting operator','separate verification authorization'],
+    ['ar','إرشادات الاستضافة استشارية فقط','مسؤول الاستضافة','إذن مستقل للتحقق']
+  ]) {
+    const guide=read('references/secure-deployment.'+lang+'.md');
+    const policy=read('references/secure-build.'+lang+'.md');
+    for(const body of [entry,guide,policy]) {
+      assert.ok(body.includes(scope),lang+' advisory scope');
+      assert.ok(body.includes(lang==='ar'?'لا تغيّر خدمات النظام أو إعدادات المضيف أو الصلاحيات':'Do not change system services, host settings or access rights'),lang+' service boundary');
+      assert.ok(body.includes(owner),lang+' operator');
+      assert.ok(body.includes(live),lang+' live checks');
+    }
+    assert.doesNotMatch(guide,/Grant the application|Mount runtime secrets|وامنح عملية التطبيق|اربط الأسرار/);
+  }
+});
+
+test('hosting decisions retain isolation, recovery and evidence requirements',()=>{
+  for(const lang of ['ar','en']){
+    const guide=read('references/secure-deployment.'+lang+'.md');
+    for(const token of ['open_basedir','public_html','.htaccess','404','Unknown','Fail','CDN','.pfx','storage/uploads/','private/config.php'])
+      assert.ok(guide.includes(token),token);
+    assert.match(guide,/non-executable|غير قابل للتنفيذ/);
+    assert.match(guide,/rollback owner|المسؤول المخوّل بالتراجع/);
+    assert.match(guide,/read-only|للقراءة فقط/);
+  }
 });

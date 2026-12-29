@@ -10,7 +10,7 @@ test('both guides link to their policy and use the same existing control IDs',()
     assert.ok(entry.includes(']('+name+')'));
     const guide=read(name);
     assert.ok(guide.includes('](secure-build.'+lang+'.md)'));
-    assert.ok(guide.split('\n')[0].includes('1.4.0'));
+    assert.ok(guide.split('\n')[0].includes('1.4.1'));
     const sections=guide.split('\n').filter(line=>line.startsWith('## '));
     assert.deepEqual(sections.map(line=>line.match(/\d{2}/g)),[
       ['05','25','28'],['13','28','35'],['02','19','29'],['08'],['35'],['20','24','30','36']
